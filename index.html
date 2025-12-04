@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional BMR Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .calculator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .calculator-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .calculator-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .calculator-card h2 {
+            color: #3498db;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .calculator-card h2 i {
+            font-size: 1.8rem;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .gender-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .gender-option {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .gender-option:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .gender-option.selected {
+            border-color: #3498db;
+            background-color: #e8f4fc;
+        }
+        
+        .gender-option i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .activity-level {
+            margin-bottom: 25px;
+        }
+        
+        .activity-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .activity-option:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .activity-option.selected {
+            border-color: #3498db;
+            background-color: #e8f4fc;
+        }
+        
+        .activity-option input {
+            width: auto;
+            margin-right: 12px;
+        }
+        
+        .btn-calculate {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-calculate:hover {
+            background: #2980b9;
+        }
+        
+        .results-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+        
+        .results-card h2 {
+            color: #2ecc71;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .results-card h2 i {
+            font-size: 1.8rem;
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-left: 5px solid #3498db;
+        }
+        
+        .result-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        
+        .result-label {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+        
+        .calorie-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .calorie-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .calorie-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        
+        .calorie-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .explanation {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .explanation h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .explanation h3 i {
+            color: #3498db;
+        }
+        
+        .explanation p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .formula-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #3498db;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .result-value {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> Nutriburn BMR Calculator</h1>
+            <p class="subtitle">Calculate your Basal Metabolic Rate (BMR) - the number of calories your body needs at rest to maintain basic physiological functions.</p>
+        </header>
+        
+        <div class="calculator-container">
+            <div class="calculator-card">
+                <h2><i class="fas fa-user-edit"></i> Personal Information</h2>
+                
+                <div class="input-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" min="15" max="100" value="">
+                </div>
+                
+                <div class="input-group">
+                    <label>Gender</label>
+                    <div class="gender-options">
+                        <div class="gender-option selected" data-gender="male">
+                            <i class="fas fa-mars"></i>
+                            <span>Male</span>
+                        </div>
+                        <div class="gender-option" data-gender="female">
+                            <i class="fas fa-venus"></i>
+                            <span>Female</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" min="30" max="200" value="">
+                </div>
+                
+                <div class="input-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" min="100" max="250" value="">
+                </div>
+                
+                <div class="activity-level">
+                    <label>Activity Level</label>
+                    
+                    <div class="activity-option selected">
+                        <input type="radio" name="activity" id="sedentary" value="1.2" checked>
+                        <label for="sedentary" style="margin-bottom: 0; cursor: pointer;">
+                            <strong>Sedentary</strong> - little or no exercise
+                        </label>
+                    </div>
+                    
+                    <div class="activity-option">
+                        <input type="radio" name="activity" id="light" value="1.375">
+                        <label for="light" style="margin-bottom: 0; cursor: pointer;">
+                            <strong>Lightly active</strong> - light exercise 1-3 days/week
+                        </label>
+                    </div>
+                    
+                    <div class="activity-option">
+                        <input type="radio" name="activity" id="moderate" value="1.55">
+                        <label for="moderate" style="margin-bottom: 0; cursor: pointer;">
+                            <strong>Moderately active</strong> - moderate exercise 3-5 days/week
+                        </label>
+                    </div>
+                    
+                    <div class="activity-option">
+                        <input type="radio" name="activity" id="very" value="1.725">
+                        <label for="very" style="margin-bottom: 0; cursor: pointer;">
+                            <strong>Very active</strong> - hard exercise 6-7 days/week
+                        </label>
+                    </div>
+                    
+                    <div class="activity-option">
+                        <input type="radio" name="activity" id="extra" value="1.9">
+                        <label for="extra" style="margin-bottom: 0; cursor: pointer;">
+                            <strong>Extra active</strong> - very hard exercise & physical job
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="btn-calculate" id="calculateBtn">
+                    <i class="fas fa-calculator"></i> Calculate BMR
+                </button>
+            </div>
+            
+            <div class="results-card">
+                <h2><i class="fas fa-chart-line"></i> Your Results</h2>
+                
+                <div class="result-box">
+                    <div class="result-label">Your BMR (Basal Metabolic Rate)</div>
+                    <div class="result-value" id="bmrResult">1,655</div>
+                    <div class="result-label">calories per day</div>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: #7f8c8d;">
+                        This is the number of calories your body needs at complete rest.
+                    </p>
+                </div>
+                
+                <div class="result-box">
+                    <div class="result-label">Daily Calorie Needs</div>
+                    <div class="result-value" id="dailyCalories">1,986</div>
+                    <div class="result-label">calories per day</div>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: #7f8c8d;">
+                        Based on your activity level, this is how many calories you need to maintain your current weight.
+                    </p>
+                </div>
+                
+                <h3 style="margin: 20px 0 15px; color: #2c3e50;">Daily Calorie Breakdown</h3>
+                <div class="calorie-breakdown">
+                    <div class="calorie-item">
+                        <div class="calorie-label">Weight Loss</div>
+                        <div class="calorie-value" id="lossCalories">1,588</div>
+                        <div class="calorie-label">-20% of maintenance</div>
+                    </div>
+                    
+                    <div class="calorie-item">
+                        <div class="calorie-label">Maintenance</div>
+                        <div class="calorie-value" id="maintainCalories">1,986</div>
+                        <div class="calorie-label">Current needs</div>
+                    </div>
+                    
+                    <div class="calorie-item">
+                        <div class="calorie-label">Weight Gain</div>
+                        <div class="calorie-value" id="gainCalories">2,383</div>
+                        <div class="calorie-label">+20% of maintenance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="explanation">
+            <h3><i class="fas fa-info-circle"></i> About BMR & This Calculator</h3>
+            
+            <p>Your <strong>Basal Metabolic Rate (BMR)</strong> is the number of calories your body needs to perform basic life-sustaining functions like breathing, circulation, and cell production while at complete rest.</p>
+            
+            <p>This calculator uses the <strong>Mifflin-St Jeor Equation</strong>, which is considered the most accurate BMR formula for most people:</p>
+            
+            <div class="formula-box">
+                <p><strong>For Men:</strong> BMR = 10 × weight(kg) + 6.25 × height(cm) - 5 × age(y) + 5</p>
+                <p><strong>For Women:</strong> BMR = 10 × weight(kg) + 6.25 × height(cm) - 5 × age(y) - 161</p>
+            </div>
+            
+            <p>To calculate your <strong>Daily Calorie Needs</strong>, we multiply your BMR by an activity factor that represents your typical level of physical activity:</p>
+            
+            <ul style="padding-left: 20px; margin-bottom: 15px; color: #555;">
+                <li><strong>Sedentary:</strong> BMR × 1.2 (little or no exercise)</li>
+                <li><strong>Lightly active:</strong> BMR × 1.375 (light exercise 1-3 days/week)</li>
+                <li><strong>Moderately active:</strong> BMR × 1.55 (moderate exercise 3-5 days/week)</li>
+                <li><strong>Very active:</strong> BMR × 1.725 (hard exercise 6-7 days/week)</li>
+                <li><strong>Extra active:</strong> BMR × 1.9 (very hard exercise & physical job)</li>
+            </ul>
+            
+            <p>The results can help you understand your body's energy needs for weight management, fitness planning, and overall health.</p>
+        </div>
+        
+        <footer>
+            <p>Professional BMR Calculator &copy; <span id="currentYear">2023</span> | This tool is for informational purposes only. Consult a healthcare professional for medical advice.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Gender selection
+        const genderOptions = document.querySelectorAll('.gender-option');
+        genderOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options
+                genderOptions.forEach(opt => opt.classList.remove('selected'));
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+        
+        // Activity level selection
+        const activityOptions = document.querySelectorAll('.activity-option');
+        activityOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options
+                activityOptions.forEach(opt => opt.classList.remove('selected'));
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                // Check the radio input inside
+                const radioInput = this.querySelector('input[type="radio"]');
+                if (radioInput) radioInput.checked = true;
+            });
+        });
+        
+        // Calculate BMR function
+        function calculateBMR() {
+            // Get input values
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const gender = document.querySelector('.gender-option.selected').dataset.gender;
+            const activityFactor = parseFloat(document.querySelector('input[name="activity"]:checked').value);
+            
+            // Validate inputs
+            if (!age || !weight || !height) {
+                alert("Please fill in all fields with valid values.");
+                return;
+            }
+            
+            // Calculate BMR using Mifflin-St Jeor Equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+            
+            // Calculate daily calorie needs
+            const dailyCalories = Math.round(bmr * activityFactor);
+            
+            // Calculate weight management calories
+            const lossCalories = Math.round(dailyCalories * 0.8);
+            const gainCalories = Math.round(dailyCalories * 1.2);
+            
+            // Update results in the UI
+            document.getElementById('bmrResult').textContent = bmr.toLocaleString();
+            document.getElementById('dailyCalories').textContent = dailyCalories.toLocaleString();
+            document.getElementById('lossCalories').textContent = lossCalories.toLocaleString();
+            document.getElementById('maintainCalories').textContent = dailyCalories.toLocaleString();
+            document.getElementById('gainCalories').textContent = gainCalories.toLocaleString();
+        }
+        
+        // Add event listener to calculate button
+        document.getElementById('calculateBtn').addEventListener('click', calculateBMR);
+        
+        // Calculate on page load
+        window.addEventListener('DOMContentLoaded', calculateBMR);
+        
+        // Add input event listeners to recalculate when inputs change
+        document.getElementById('age').addEventListener('input', calculateBMR);
+        document.getElementById('weight').addEventListener('input', calculateBMR);
+        document.getElementById('height').addEventListener('input', calculateBMR);
+        
+        // Add event listeners for radio buttons
+        const activityRadios = document.querySelectorAll('input[name="activity"]');
+        activityRadios.forEach(radio => {
+            radio.addEventListener('change', calculateBMR);
+        });
+    </script>
+</body>
+</html>
