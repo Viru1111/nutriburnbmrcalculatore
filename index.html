@@ -512,10 +512,7 @@
             const activityFactor = parseFloat(document.querySelector('input[name="activity"]:checked').value);
             
             // Validate inputs
-            if (!age || !weight || !height) {
-                alert("Please fill in all fields with valid values.");
-                return;
-            }
+           
             
             // Calculate BMR using Mifflin-St Jeor Equation
             let bmr;
@@ -558,4 +555,5 @@
         });
     </script>
 </body>
+
 </html>
